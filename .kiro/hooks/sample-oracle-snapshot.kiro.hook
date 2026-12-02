@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Sample oracle snapshot",
+  "description": "When a COBOL sample is added or changed, compile it with GnuCOBOL and record known input/output pairs for the oracle tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["samples/cobol/*.cbl"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A COBOL sample changed. Compile it with `cobc -x -free`. If it fails, show the errors. If it succeeds, pick 5 representative inputs (including a zero, a maximum, and a value with one extra decimal place), run the binary, and write the input/output pairs to packages/oracle/test/fixtures/<PROGRAM>.json for the oracle unit tests."
+  }
+}

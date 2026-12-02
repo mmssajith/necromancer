@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Equivalence guard",
+  "description": "When a resurrected TypeScript module changes, run its equivalence test against the COBOL oracle and report any hauntings.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/resurrected/src/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A resurrected module was edited. Run `npx vitest run` for the matching `*.equivalence.test.ts` file in packages/resurrected. If any property fails, show the shrunk counterexample (input, COBOL output, TypeScript output), explain which COBOL numeric rule from .kiro/steering/tech.md is being violated (truncation, ROUNDED half-away-from-zero, unsigned fields, overflow), and propose a fix to the TypeScript only. Never edit files in samples/cobol to make a test pass."
+  }
+}

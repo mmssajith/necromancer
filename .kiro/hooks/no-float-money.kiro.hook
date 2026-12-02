@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "No floating-point money",
+  "description": "On save, check TypeScript in packages/ for floating-point arithmetic on fixed-point (money) values.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the saved file for arithmetic on values that represent COBOL fixed-point fields (PIC 9(n)V9(m)) using plain JavaScript numbers: Math.round, toFixed, parseFloat, or * / + - on number-typed money values. If found, list each line and rewrite it using the decimal helpers in packages/resurrected (truncateToScale, roundHalfAwayFromZero, fitToPic) or bigint minor units. If nothing is found, reply with a single line: 'No floating-point money found.'"
+  }
+}
