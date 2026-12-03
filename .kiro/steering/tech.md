@@ -29,6 +29,29 @@ test must account for them:
 - `FUNCTION NUMVAL` parses leading/trailing spaces and a decimal point.
 - `ON SIZE ERROR` branches must be modelled explicitly.
 
+## Running tests
+
+GnuCOBOL is not installed on this Windows host. Run tests accordingly:
+
+- **Any test that needs `cobc`** (equivalence tests, oracle comparisons) must run inside
+  the dev container:
+  ```
+  docker compose run --rm dev sh -c "npm ci && npx vitest run <path>"
+  ```
+- **Pure TypeScript tests** (no COBOL oracle) may run directly on the host:
+  ```
+  npx vitest run <path>
+  ```
+- **Oracle-dependent test suites** must guard their `describe` block with
+  `describe.skipIf(!isCobcAvailable())` so host runs stay green.
+
+## GnuCOBOL ground truth
+`NOTES.md` (section "GnuCOBOL ground truth") records the exact outputs of every sample
+program on edge inputs, captured from GnuCOBOL 3.1.2 (`cobc -x -free`). These are the
+canonical expected values. Every translation must reproduce them exactly, including
+truncation traps, unsigned-field sign-dropping, high-order overflow, legacy hang
+behaviour, and all other quirks listed there.
+
 ## Code conventions
 - Each resurrected program lives in `packages/resurrected/src/<program>.ts` and exports
   a pure function `run(input: string[]): string[]` that mirrors stdin lines → stdout lines.

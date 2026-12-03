@@ -9,6 +9,6 @@
   },
   "then": {
     "type": "askAgent",
-    "prompt": "A resurrected module was edited. Run `npx vitest run` for the matching `*.equivalence.test.ts` file in packages/resurrected. If any property fails, show the shrunk counterexample (input, COBOL output, TypeScript output), explain which COBOL numeric rule from .kiro/steering/tech.md is being violated (truncation, ROUNDED half-away-from-zero, unsigned fields, overflow), and propose a fix to the TypeScript only. Never edit files in samples/cobol to make a test pass."
+    "prompt": "A resurrected module was edited. Run its matching `*.equivalence.test.ts` file through the dev container: `docker compose run --rm dev sh -c \"npm ci && npx vitest run <path>\"`. If any property fails, show the shrunk counterexample (input, COBOL output, TypeScript output), explain which COBOL numeric rule from .kiro/steering/tech.md is being violated (truncation, ROUNDED half-away-from-zero, unsigned fields, overflow), and propose a fix to the TypeScript only. Never edit files in samples/cobol to make a test pass."
   }
 }

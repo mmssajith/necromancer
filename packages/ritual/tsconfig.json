@@ -1,0 +1,36 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "paths": {
+      "@necromancer/llm": [
+        "../llm/src/index.ts"
+      ],
+      "@necromancer/oracle": [
+        "../oracle/src/index.ts"
+      ],
+      "@necromancer/decimal": [
+        "../decimal/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../llm"
+    },
+    {
+      "path": "../oracle"
+    },
+    {
+      "path": "../decimal"
+    }
+  ],
+  "exclude": [
+    "src/**/*.test.ts"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/decimal" },
+    { "path": "./packages/oracle" },
+    { "path": "./packages/llm" },
+    { "path": "./packages/ritual" },
+    { "path": "./packages/resurrected" },
+    { "path": "./apps/api" }
+  ]
+}

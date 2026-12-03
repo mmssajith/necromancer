@@ -1,0 +1,48 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "paths": {
+      "@necromancer/oracle": [
+        "../../packages/oracle/src/index.ts"
+      ],
+      "@necromancer/llm": [
+        "../../packages/llm/src/index.ts"
+      ],
+      "@necromancer/ritual": [
+        "../../packages/ritual/src/index.ts"
+      ],
+      "@necromancer/resurrected": [
+        "../../packages/resurrected/src/index.ts"
+      ],
+      "@necromancer/decimal": [
+        "../../packages/decimal/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../packages/oracle"
+    },
+    {
+      "path": "../../packages/llm"
+    },
+    {
+      "path": "../../packages/ritual"
+    },
+    {
+      "path": "../../packages/resurrected"
+    },
+    {
+      "path": "../../packages/decimal"
+    }
+  ],
+  "exclude": [
+    "src/**/*.test.ts"
+  ]
+}

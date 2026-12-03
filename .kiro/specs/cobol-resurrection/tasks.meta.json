@@ -1,0 +1,298 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up the monorepo": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189036839
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189041861
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189508184
+      }
+    ],
+    "2.1 `compile()` using `cobc -x -free`, parsing compiler errors with line numbers": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037126
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189514587
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796191217679
+      }
+    ],
+    "2.2 `execute()` with stdin lines, 2 s timeout, empty env, output cap, binary cache": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037280
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796191227939
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192590120
+      }
+    ],
+    "2.3 Unit tests against `samples/cobol/*` using known input/output pairs": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037437
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192598445
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192725432
+      }
+    ],
+    "3.1 `truncateToScale`, `roundHalfAwayFromZero`, `fitToPic(value, intDigits, scale, signed)`, `numval`": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037527
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192729072
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192853783
+      }
+    ],
+    "3.2 Property-based tests for each helper": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037624
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192862190
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796193029146
+      }
+    ],
+    "4.1 Spec + TypeScript for INTEREST, PAYROLL, LOANCHK in `packages/resurrected`": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037721
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796193032579
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796194014560
+      }
+    ],
+    "4.2 `<program>.equivalence.test.ts` comparing against the oracle (≥200 runs, boundary-biased)": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037797
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796194018798
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796194840676
+      }
+    ],
+    "5.1 Build arbitraries from `InputDomain` (boundaries, overflow, extra decimals)": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037886
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796194844727
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796195009710
+      }
+    ],
+    "5.2 Per-output-line properties, shrinking, event emitter": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189037989
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796195012865
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796195284722
+      }
+    ],
+    "6.1 `writeSpec` prompt producing `ProgramSpec` JSON (validated with zod)": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038060
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796195290556
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796196188860
+      }
+    ],
+    "6.2 `resurrect` prompt producing a TS module; type-check with `tsc --noEmit`; one retry on failure": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038140
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796196192505
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796200084696
+      }
+    ],
+    "7.1 `POST /api/summon`, `GET /api/ritual/:id` (SSE), `GET /api/export/:id`": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038225
+      },
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796200095702
+      }
+    ],
+    "8.1 Program picker + paste area": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038304
+      }
+    ],
+    "8.2 Three-panel Altar / Tome / Vessel layout with line-linked spec rules": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038380
+      }
+    ],
+    "8.3 Candle row driven by SSE, hauntings list, completion state": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038477
+      }
+    ],
+    "8.4 Accessibility pass: contrast, text statuses, reduced motion": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038551
+      }
+    ],
+    "9.1 Dockerfile (Node 20 + gnucobol, non-root), deploy, public URL": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038633
+      }
+    ],
+    "9.2 README, demo video (<3 min), Kiro write-up, Devpost submission": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796189038709
+      }
+    ],
+    "2. Build the COBOL oracle": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796192725511
+      }
+    ],
+    "3. COBOL decimal helpers in TypeScript": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796193029245
+      }
+    ],
+    "4. Hand-verified demo resurrections": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796194840767
+      }
+    ],
+    "5. Ritual runner": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796195284808
+      }
+    ],
+    "6. LLM layer (Bedrock)": [
+      {
+        "executionId": "314103ac-ac0b-4e35-97c8-ebc1d35264e9",
+        "chatSessionId": "sess_30b1fdda-93b5-4af3-ba7d-a1427c1bfbcb",
+        "timestamp": 1796200084815
+      }
+    ]
+  }
+}
