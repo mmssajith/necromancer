@@ -85,13 +85,20 @@ export async function perform(
 
   const runInputs = fc.sample(inputArb, { seed, numRuns });
 
-  // Probe: output line count from the first input.
+  // Probe: output line count from the first input that terminates normally.
+  // A hanging input (e.g. INTEREST with YEARS = 99) prints nothing, so it
+  // cannot tell us how many output-line candles there are.
   let outputLineCount = 0;
-  if (runInputs[0]) {
+  for (const input of runInputs) {
+    if (signal?.aborted) break;
     try {
-      outputLineCount = (await cobol(runInputs[0])).stdout.length;
+      const res = await cobol(input);
+      if (!res.timedOut && res.exitCode === 0) {
+        outputLineCount = res.stdout.length;
+        break;
+      }
     } catch {
-      outputLineCount = 0; // the no-crash property will report it
+      // the no-crash property will report it
     }
   }
 

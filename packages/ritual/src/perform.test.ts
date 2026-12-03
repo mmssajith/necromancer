@@ -300,6 +300,29 @@ describe("perform – COBOL hangs and TypeScript models the hang", () => {
   });
 });
 
+describe("perform – first input hangs", () => {
+  const inputs = [
+    { name: "X", kind: "integer" as const, min: 0, max: 10, scale: 0 },
+  ];
+
+  it("still discovers the output lines from a later input", async () => {
+    mockExecute.mockReset();
+    mockExecute
+      .mockResolvedValueOnce(makeOracleResult([], 1, /* timedOut */ true))
+      .mockResolvedValue(makeOracleResult(["A", "B"]));
+    const events: RitualEvent[] = [];
+    await perform(
+      { binaryPath: "/fake/bin", tsModule: () => ["A", "B"], inputs, numRuns: 20, seed: 7 },
+      (e) => events.push(e)
+    );
+    const verdicts = events
+      .filter((e) => e.type === "candle-lit" || e.type === "candle-failed")
+      .map((e) => (e as { property: string }).property);
+    expect(verdicts).toContain("output-line-0");
+    expect(verdicts).toContain("output-line-1");
+  });
+});
+
 describe("perform – memoises COBOL runs across properties", () => {
   const inputs = [
     { name: "X", kind: "integer" as const, min: 0, max: 10, scale: 0 },
