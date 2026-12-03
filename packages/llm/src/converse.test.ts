@@ -3,12 +3,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // Mock the AWS SDK: capture each Converse request, return a canned reply.
 const sent: Array<Record<string, unknown>> = [];
 let reply: Record<string, unknown> = {};
+/** Replies used first, in order, before falling back to `reply`. */
+const queue: Array<Record<string, unknown>> = [];
 
 vi.mock("@aws-sdk/client-bedrock-runtime", () => ({
   BedrockRuntimeClient: class {
     async send(command: { input: Record<string, unknown> }) {
       sent.push(command.input);
-      return reply;
+      return queue.shift() ?? reply;
     }
   },
   ConverseCommand: class {
@@ -33,6 +35,7 @@ function textReply(text: string, stopReason = "end_turn") {
 
 beforeEach(() => {
   sent.length = 0;
+  queue.length = 0;
   delete process.env["BEDROCK_MODEL_ID"];
 });
 
@@ -68,5 +71,32 @@ describe("writeSpec over the Bedrock Converse API", () => {
   it("reports a reply cut off at the token limit", async () => {
     reply = textReply('{"name": "DISC', "max_tokens");
     await expect(createNecromancer().writeSpec("X")).rejects.toBeInstanceOf(SpecParseError);
+  });
+
+  it("accepts a text input without min, max and scale", async () => {
+    const spec = { ...SPEC, inputs: [{ name: "code", kind: "text", maxLength: 3 }, ...SPEC.inputs] };
+    reply = textReply(JSON.stringify(spec));
+    const parsed = await createNecromancer().writeSpec("X");
+    expect(parsed.inputs[0]).toEqual({ name: "code", kind: "text", min: 0, max: 0, scale: 0, maxLength: 3 });
+    expect(sent).toHaveLength(1);
+  });
+
+  it("retries with the validation error when a numeric input lacks its bounds", async () => {
+    const bad = { ...SPEC, inputs: [{ name: "price", kind: "decimal" }] };
+    queue.push(textReply(JSON.stringify(bad)));
+    reply = textReply(JSON.stringify(SPEC));
+
+    expect(await createNecromancer().writeSpec("X")).toEqual(SPEC);
+    expect(sent).toHaveLength(2);
+    const retry = sent[1]!["messages"] as Array<{ role: string; content: Array<{ text: string }> }>;
+    expect(retry.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
+    expect(retry[1]!.content[0]!.text).toBe(JSON.stringify(bad));
+    expect(retry[2]!.content[0]!.text).toContain("Required for decimal inputs");
+  });
+
+  it("gives up after the corrected answer is still invalid", async () => {
+    reply = textReply(JSON.stringify({ ...SPEC, inputs: [{ name: "price", kind: "integer" }] }));
+    await expect(createNecromancer().writeSpec("X")).rejects.toBeInstanceOf(SpecParseError);
+    expect(sent).toHaveLength(2);
   });
 });

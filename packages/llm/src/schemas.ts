@@ -1,13 +1,31 @@
 import { z } from "zod";
 
-export const InputDomainSchema = z.object({
-  name: z.string(),
-  kind: z.enum(["decimal", "integer", "text"]),
-  min: z.number(),
-  max: z.number(),
-  scale: z.number(),
-  maxLength: z.number().optional(),
-});
+// min / max / scale only bound numeric inputs; the ritual ignores them for text,
+// and models often leave them out there. Require them for numbers only.
+export const InputDomainSchema = z
+  .object({
+    name: z.string(),
+    kind: z.enum(["decimal", "integer", "text"]),
+    min: z.number().optional(),
+    max: z.number().optional(),
+    scale: z.number().optional(),
+    maxLength: z.number().optional(),
+  })
+  .superRefine((d, ctx) => {
+    if (d.kind === "text") return;
+    for (const key of ["min", "max", "scale"] as const) {
+      if (d[key] === undefined) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `Required for ${d.kind} inputs` });
+      }
+    }
+  })
+  .transform(({ min, max, scale, maxLength, ...rest }) => ({
+    ...rest,
+    min: min ?? 0,
+    max: max ?? 0,
+    scale: scale ?? 0,
+    ...(maxLength !== undefined ? { maxLength } : {}),
+  }));
 
 export const BusinessRuleSchema = z.object({
   description: z.string(),

@@ -46,6 +46,7 @@ When you identify inputs and outputs, map each COBOL field to:
 - min / max: the minimum and maximum representable values given the picture clause
 - scale: the number of decimal places (m in V9(m)), 0 for integer fields
 - maxLength: for text fields, the character width
+- For text fields set min, max and scale to 0. Every input must have name, kind, min, max and scale.
 
 Respond ONLY with valid JSON that exactly matches this TypeScript type (no markdown, no commentary):
 {
@@ -286,16 +287,11 @@ async function invokeModelWithMessages(
   return text;
 }
 
-async function invokeModel(
-  client: BedrockRuntimeClient,
-  source: string,
-): Promise<string> {
-  return invokeModelWithMessages(client, SPEC_SYSTEM_PROMPT, [
-    {
-      role: "user",
-      content: `Analyse the following COBOL program and return a JSON specification exactly matching the schema described in the system prompt. Include every ACCEPT input as an entry in "inputs", every DISPLAY output in "outputs", every business rule with the COBOL line numbers it appears on, and all numeric edge cases introduced by the PIC clauses or ROUNDED/COMPUTE logic.\n\nCOBOL source:\n\`\`\`cobol\n${source}\n\`\`\``,
-    },
-  ]);
+function specRequest(source: string): Message {
+  return {
+    role: "user",
+    content: `Analyse the following COBOL program and return a JSON specification exactly matching the schema described in the system prompt. Include every ACCEPT input as an entry in "inputs", every DISPLAY output in "outputs", every business rule with the COBOL line numbers it appears on, and all numeric edge cases introduced by the PIC clauses or ROUNDED/COMPUTE logic.\n\nCOBOL source:\n\`\`\`cobol\n${source}\n\`\`\``,
+  };
 }
 
 function parseSpec(raw: string): ProgramSpec {
@@ -318,23 +314,30 @@ export function createNecromancer(): {
 
   return {
     async writeSpec(source: string): Promise<ProgramSpec> {
+      const messages: Message[] = [specRequest(source)];
       let lastRaw = "";
       let lastError: unknown;
 
       for (let attempt = 0; attempt < 2; attempt++) {
+        // Bedrock errors (access, throttling, model ID, cut-off reply) propagate unchanged.
+        const raw = await invokeModelWithMessages(client, SPEC_SYSTEM_PROMPT, messages);
+        lastRaw = raw;
         try {
-          const raw = await invokeModel(client, source);
-          lastRaw = raw;
           return parseSpec(raw);
         } catch (err) {
-          lastError = err;
-          // If this is a network/Bedrock error (not a parse error) don't retry
-          if (
-            !(err instanceof SyntaxError) &&
-            !(err instanceof Error && err.name === "ZodError")
-          ) {
+          if (!(err instanceof SyntaxError) && !(err instanceof Error && err.name === "ZodError")) {
             throw err;
           }
+          lastError = err;
+          // Temperature is 0, so resending the same request returns the same
+          // answer. Show the model its answer and what was wrong with it instead.
+          messages.push(
+            { role: "assistant", content: raw },
+            {
+              role: "user",
+              content: `That JSON does not match the schema. Validation errors:\n${(err as Error).message}\n\nReturn the complete corrected JSON only.`,
+            },
+          );
         }
       }
 
