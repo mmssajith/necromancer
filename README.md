@@ -4,6 +4,8 @@
 
 Built for [Kiroween 2026](https://kiroween.devpost.com/) · Category: **Resurrection**
 
+**Live demo:** https://necromancer-production.up.railway.app
+
 ## Why
 Billions of lines of COBOL still run banks, payroll and government systems. Rewrites fail
 because nobody can prove the new code behaves exactly like the old code, especially

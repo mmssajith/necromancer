@@ -205,7 +205,11 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
     });
 
     const abort = new AbortController();
-    request.raw.on("close", () => abort.abort());
+    // The response closing before we end it means the client went away.
+    // (request.raw "close" can fire as soon as the request body is consumed.)
+    res.on("close", () => {
+      if (!res.writableFinished) abort.abort();
+    });
     const send = (event: RitualEvent | { type: "error"; message: string }): void => {
       if (!res.writableEnded) res.write(`data: ${JSON.stringify(event)}\n\n`);
     };

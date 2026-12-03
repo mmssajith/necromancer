@@ -52,5 +52,5 @@
     - _Requirements: 5.3, 5.4_
 
 - [ ] 9. Ship it
-  - [~] 9.1 Dockerfile (Node 20 + gnucobol, non-root), deploy, public URL
+  - [x] 9.1 Dockerfile (Node 20 + gnucobol, non-root), deploy, public URL
   - [~] 9.2 README, demo video (<3 min), Kiro write-up, Devpost submission
