@@ -1,6 +1,6 @@
 import {
   BedrockRuntimeClient,
-  InvokeModelCommand,
+  ConverseCommand,
 } from "@aws-sdk/client-bedrock-runtime";
 import { ProgramSpecSchema, type ProgramSpec } from "./schemas.js";
 import { createHash } from "node:crypto";
@@ -10,8 +10,15 @@ import { join, resolve, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const MODEL_ID =
-  process.env["BEDROCK_MODEL_ID"] ?? "anthropic.claude-3-5-sonnet-20241022-v2:0";
+/**
+ * Any Bedrock text model that supports the Converse API. Newer models need an
+ * inference profile ID (a `us.` or `global.` prefix), not the bare model ID.
+ */
+const DEFAULT_MODEL_ID = "us.amazon.nova-pro-v1:0";
+
+function modelId(): string {
+  return process.env["BEDROCK_MODEL_ID"] || DEFAULT_MODEL_ID;
+}
 
 // ---------------------------------------------------------------------------
 // writeSpec system prompt
@@ -252,36 +259,31 @@ async function invokeModelWithMessages(
   systemPrompt: string,
   messages: Message[],
 ): Promise<string> {
-  const body = JSON.stringify({
-    anthropic_version: "bedrock-2023-05-31",
-    max_tokens: 8192,
-    system: systemPrompt,
-    messages,
-  });
-
-  const command = new InvokeModelCommand({
-    modelId: MODEL_ID,
-    contentType: "application/json",
-    accept: "application/json",
-    body: Buffer.from(body),
+  // The Converse API has one request shape for every Bedrock model (Amazon
+  // Nova, Claude, ...), so changing BEDROCK_MODEL_ID needs no code change.
+  const command = new ConverseCommand({
+    modelId: modelId(),
+    system: [{ text: systemPrompt }],
+    messages: messages.map((m) => ({ role: m.role, content: [{ text: m.content }] })),
+    inferenceConfig: { maxTokens: 8192, temperature: 0 },
   });
 
   const response = await client.send(command);
 
-  const responseBody = JSON.parse(
-    Buffer.from(response.body).toString("utf-8"),
-  ) as {
-    content?: Array<{ type: string; text: string }>;
-  };
-
-  const textBlock = responseBody.content?.find((b) => b.type === "text");
-  if (!textBlock) {
+  // Reasoning models can return reasoning blocks before the answer; keep text only.
+  const text = (response.output?.message?.content ?? [])
+    .map((block) => block.text ?? "")
+    .join("");
+  if (text.trim() === "") {
     throw new SpecParseError(
-      "Bedrock response contained no text block",
-      JSON.stringify(responseBody),
+      `Bedrock response contained no text (stop reason: ${response.stopReason ?? "unknown"})`,
+      JSON.stringify(response.output ?? null),
     );
   }
-  return textBlock.text;
+  if (response.stopReason === "max_tokens") {
+    throw new SpecParseError("Bedrock response was cut off at the token limit", text);
+  }
+  return text;
 }
 
 async function invokeModel(

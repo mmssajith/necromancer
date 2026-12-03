@@ -13,7 +13,8 @@ inclusion: always
   processes with stdin input, a 2 s timeout and no network.
 - **Property-based testing:** `fast-check`, run under `vitest`.
 - **LLM:** provider-agnostic interface in `packages/llm`; default implementation uses
-  Amazon Bedrock (Claude). Key from env, never committed.
+  Amazon Bedrock through the Converse API (Amazon Nova Pro by default, set by
+  `BEDROCK_MODEL_ID`). Key from env, never committed.
 - **Deploy:** single Docker image (Node + GnuCOBOL) serving API and built web app.
 
 ## COBOL numeric semantics the TypeScript MUST reproduce

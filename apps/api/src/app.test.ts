@@ -131,6 +131,27 @@ describe.skipIf(!isCobcAvailable())("API with the COBOL oracle", () => {
     expect(body.errors[0]?.line).toBeGreaterThan(0);
   });
 
+  it("turns a Bedrock rejection into a clear 502, not an internal error", async () => {
+    const denied = Object.assign(new Error("model is not available for this account"), {
+      name: "AccessDeniedException",
+      $metadata: { httpStatusCode: 403 },
+    });
+    const live = await buildApp({
+      necromancer: { writeSpec: () => Promise.reject(denied), resurrect: async () => "" },
+    });
+    try {
+      const source = INTEREST.cobolSource.replace("PROGRAM-ID. INTEREST.", "PROGRAM-ID. DENIED.");
+      const res = await live.inject({ method: "POST", url: "/api/summon", payload: { source } });
+      expect(res.statusCode).toBe(502);
+      const body = res.json<{ stage: string; error: string }>();
+      expect(body.stage).toBe("llm");
+      expect(body.error).toContain("AccessDeniedException");
+      expect(body.error).not.toContain("this account");
+    } finally {
+      await live.close();
+    }
+  });
+
   it("explains that custom programs need an LLM when none is configured", async () => {
     const source = INTEREST.cobolSource.replace("INTEREST.", "INTEREST2.");
     const res = await app.inject({ method: "POST", url: "/api/summon", payload: { source } });

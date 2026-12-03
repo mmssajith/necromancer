@@ -87,6 +87,14 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
         typeErrors: error.typeErrors,
       });
     }
+    // AWS SDK errors carry $metadata: wrong model ID, no model access, IAM, throttling.
+    if (typeof (error as { $metadata?: unknown }).$metadata === "object") {
+      return reply.status(502).send({
+        ok: false,
+        stage: "llm",
+        error: `Amazon Bedrock rejected the request (${error.name}). Check BEDROCK_MODEL_ID, model access in the Bedrock console, and the IAM permissions.`,
+      });
+    }
     const status = error.statusCode ?? 500;
     return reply.status(status).send({
       ok: false,

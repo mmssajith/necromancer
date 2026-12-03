@@ -73,7 +73,7 @@ docker compose run --rm dev sh -c "npm ci && npx vitest run"
 |---|---|
 | `PORT` | HTTP port (default `3001`) |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | Turn on live resurrection of custom programs through Amazon Bedrock. Without them, the three demos work fully and custom programs are refused with a clear message. |
-| `BEDROCK_MODEL_ID` | Bedrock model for the spec and translation prompts |
+| `BEDROCK_MODEL_ID` | Bedrock model for the spec and translation prompts, called through the Converse API. Default `us.amazon.nova-pro-v1:0` (Amazon Nova Pro). Any Converse text model works; use its inference profile ID (`us.` or `global.` prefix). |
 
 ## Known limitations
 - Supports single-file batch programs (stdin/stdout); no files, CICS or DB2.
